@@ -1,15 +1,10 @@
-# import requests library
-import requests
 # import database file
 from scraper.supabase_requests import StatsDatabase
-# import datetime to get the current year
-from datetime import datetime
 # import Selenium
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.common.actions.wheel_input import ScrollOrigin
 # import time for program pause
 import time
 
@@ -31,12 +26,16 @@ class Scraper:
         3. At the end, this method will create a supabase_requests class instance to insert data into the database
         :return: Void
         """
+        # Test Connection
+        object = StatsDatabase()
+
+
         # Initialize Chrome WebDriver
         driver = webdriver.Chrome()
         # Find and open the website to capture football statistics
         driver.get("https://www.rotowire.com/betting/nfl/archive.php")
         # Allow time for website to be opened
-        time.sleep(3)
+        time.sleep(5)
         # The ActionChains class allows for interaction with html elements (such as clicking etc.)
         actions = ActionChains(driver)
 
@@ -56,7 +55,7 @@ class Scraper:
             table_scroller = driver.find_element(By.XPATH, "//div[@class='webix_ss_vscroll webix_vscroll_y']/div[@class='webix_vscroll_body']")
             # Move the scrollbar down
             actions.move_to_element(table_scroller).send_keys_to_element(table_scroller, Keys.PAGE_DOWN).perform()
-
+            time.sleep(1)
             # set the current height of the scrollbar
             current_height = table_scroller.location
             # if current height has not changed, that means that the bottom of the table has been found
