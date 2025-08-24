@@ -7,6 +7,8 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
 # import time for program pause
 import time
+# import pandas library
+import pandas as pd
 
 class Scraper:
     """
@@ -26,9 +28,6 @@ class Scraper:
         3. At the end, this method will create a supabase_requests class instance to insert data into the database
         :return: Void
         """
-        # Test Connection
-        object = StatsDatabase()
-
 
         # Initialize Chrome WebDriver
         driver = webdriver.Chrome()
@@ -50,6 +49,8 @@ class Scraper:
             # Insert data into the dictionary
             for item in table_container_1:
                 self.table_dictionary_games[item.get_attribute("aria-rowindex"), item.get_attribute("aria-colindex")] = item.text
+            # Pass dictionary to a data frame and clean data
+            self.clean_data()
 
             # Find the scrollbar
             table_scroller = driver.find_element(By.XPATH, "//div[@class='webix_ss_vscroll webix_vscroll_y']/div[@class='webix_vscroll_body']")
@@ -66,3 +67,16 @@ class Scraper:
         # Close the browser
         driver.quit()
 
+    def clean_data(self):
+        """
+        This method takes in a dictionary, and cleans the data for insertion into the database
+        :return: Void
+        """
+        # dataframe
+        df = pd.DataFrame()
+        # iterate through keys and values within dictionary. Two keys for every one value
+        for key, value in self.table_dictionary_games.items():
+            key_one = int(list(key)[0])
+            key_two = int(list(key)[1])
+            df.loc[key_one, key_two] = value
+        print(df)
