@@ -9,6 +9,8 @@ from selenium.webdriver.common.keys import Keys
 import time
 # import pandas library
 import pandas as pd
+import numpy as np
+from datetime import datetime, timedelta
 
 class Scraper:
     """
@@ -79,4 +81,55 @@ class Scraper:
             key_one = int(list(key)[0])
             key_two = int(list(key)[1])
             df.loc[key_one, key_two] = value
+
+        pd.set_option('display.max_columns', None)
+        # create a new dataframe to take the database format
+        df_format = pd.DataFrame()
+        df_format[['Home Team', 'Away Team']] = df[1].str.split("@", expand=True)
+        df_format[['Home Score', 'Away Score']] = df[5].str.split("-", expand=True)
+        df_format['Week'] = df[4]
+        df['Integer Months'] = df[2].str.split(" ").str[0]
+        df['Integer Months'] = [self.month_to_integer(month_string) for month_string in df['Integer Months']]
+        df['Integer Days'] = df[2].str.split(" ").str[1]
+        df['Time'] = df[2].str.split(" ").str[2]
+        df['Morning Evening'] = df[2].str.split(" ").str[3]
+        df_format['Time'] = np.where(df['Morning Evening'] == "PM", df['Year'] + 1, df['Time'])
+
+        df['Year'] = df[3].astype(int)
+        df['Year'] = np.where(df['Integer Months'] < 4, df['Year'] + 1, df['Year'])
+        df_format['Date'] = df['Year'].astype(str) + "-" + df['Integer Months'].astype(str) + "-" + df['Integer Days'].astype(str)
+        df_format['Week'] = df[4]
+        df_format['Over Under'] = df[6]
+        df_format['Home Line'] = df[7]
+        df_format['Surface'] = df[8]
+        df_format['Weather'] = df[9]
+        df_format['Temperature'] = df[10]
+        df_format['Precipitation Type'] = df[11]
+        df_format['Precipitation %'] = df[12]
+        df_format['Wind Speed'] = df[13]
+
         print(df)
+        print(df_format)
+        # clear dictionary
+        self.table_dictionary_games.clear()
+
+    def month_to_integer(self, month: str):
+        """
+        This method returns the equivalent integer of the month
+        :param month: string of month
+        :return: int
+        """
+        if month == "Aug":
+            return 8
+        elif month == "Sep":
+            return 9
+        elif month == "Oct":
+            return 10
+        elif month == "Nov":
+            return 11
+        elif month == "Dec":
+            return 12
+        elif month == "Jan":
+            return 1
+        else:
+            return 2
