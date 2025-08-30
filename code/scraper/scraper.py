@@ -1,6 +1,6 @@
 # import database file
 from scraper.supabase_requests import StatsDatabase
-# import Selenium
+# import Selenium to web scrape
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
@@ -10,7 +10,6 @@ import time
 # import pandas library
 import pandas as pd
 import numpy as np
-from datetime import datetime, timedelta
 
 class Scraper:
     """
@@ -85,31 +84,68 @@ class Scraper:
         pd.set_option('display.max_columns', None)
         # create a new dataframe to take the database format
         df_format = pd.DataFrame()
+        # Transfer Home Team and Away Team Information
         df_format[['Home Team', 'Away Team']] = df[1].str.split("@", expand=True)
+        # Transfer Home Score and Away Score Information
         df_format[['Home Score', 'Away Score']] = df[5].str.split("-", expand=True)
+        # Transfer over Week Information
         df_format['Week'] = df[4]
-        df['Integer Months'] = df[2].str.split(" ").str[0]
-        df['Integer Months'] = [self.month_to_integer(month_string) for month_string in df['Integer Months']]
-        df['Integer Days'] = df[2].str.split(" ").str[1]
-        df['Time'] = df[2].str.split(" ").str[2]
-        df['Morning Evening'] = df[2].str.split(" ").str[3]
-        df_format['Time'] = np.where(df['Morning Evening'] == "PM", df['Year'] + 1, df['Time'])
-
-        df['Year'] = df[3].astype(int)
-        df['Year'] = np.where(df['Integer Months'] < 4, df['Year'] + 1, df['Year'])
-        df_format['Date'] = df['Year'].astype(str) + "-" + df['Integer Months'].astype(str) + "-" + df['Integer Days'].astype(str)
-        df_format['Week'] = df[4]
+        # Transfer Over Under Information
         df_format['Over Under'] = df[6]
+        # Transfer over Spread Information
         df_format['Home Line'] = df[7]
+        # Transfer over Surface Information
         df_format['Surface'] = df[8]
+        # Transfer over Weather Information
         df_format['Weather'] = df[9]
+        # Transfer over Temperature Information
         df_format['Temperature'] = df[10]
+        # Transfer over precipitation type information
         df_format['Precipitation Type'] = df[11]
+        # Transfer over precipitation % information
         df_format['Precipitation %'] = df[12]
+        # Transfer over wind speed information
         df_format['Wind Speed'] = df[13]
 
-        print(df)
-        print(df_format)
+        # Following calculations are to get the date in the correct format
+        df['Integer Months'] = df[2].str.split(" ").str[0]
+        # Turning Months into integer values by calling the self.month_to_integer() method
+        df['Integer Months'] = [self.month_to_integer(month_string) for month_string in df['Integer Months']]
+        df['Integer Days'] = df[2].str.split(" ").str[1]
+        df['Year'] = df[3].astype(int)
+        # Year in source data is presented by the season. Therefore, games in the months of January, February, and
+        # March have to have their year incremented
+        df['Year'] = np.where(df['Integer Months'] < 4, df['Year'] + 1, df['Year'])
+        # Final date format that will be able to insert into the database
+        df_format['Date'] = df['Year'].astype(str) + "-" + df['Integer Months'].astype(str) + "-" + df[
+            'Integer Days'].astype(str)
+
+        # Last item that needs to be formatted is the Time
+        df['Time'] = df[2].str.split(" ").str[2]
+        # Military Time values with the correct values will be inserted into here
+        df_format['Military Time'] = None
+
+        for index, row in df.iterrows():
+            # pull the time from the row
+            date_time = row[2]
+            # get the time portion
+            time_of_day = date_time.split()[2]
+            # get the hour
+            hour_clean = time_of_day.split(":")[0]
+            # get the minute
+            minute_clean = time_of_day.split(":")[1]
+
+            # get whether it is AM or PM
+            morning_afternoon = date_time.split()[3]
+            # if PM, add 12 hours to make it into military time. All times will end in :00 for seconds
+            if morning_afternoon == "PM":
+                new_time = int(hour_clean) + 12
+                time_of_day = str(new_time) + ":" + minute_clean + ":00"
+            else:
+                time_of_day = time_of_day + ":00"
+            # insert military time into the dataframe
+            df_format.at[index, "Military Time"] = time_of_day
+
         # clear dictionary
         self.table_dictionary_games.clear()
 
