@@ -5,11 +5,13 @@ import psycopg2
 from psycopg2 import sql
 # sqlalchemy to provide an abstraction layer to psycopg2. Additionally, works better with data frames
 from sqlalchemy import create_engine
+from sqlalchemy.exc import SQLAlchemyError
+# importing pandas for DataFrame insert
+import pandas as pd
 
 class StatsDatabase:
     # engine is a static variable that will hold the sqlalchemy engine
     engine = None
-
     def __init__(self):
         """
         Constructor calls a method to connect to supabase
@@ -30,11 +32,20 @@ class StatsDatabase:
             if StatsDatabase.engine is None:
                 StatsDatabase.engine = create_engine(f"postgresql://postgres.cehzitsyhddibmaaivwm:{password_database}@aws-0-us-west-1.pooler.supabase.com:6543/postgres")
 
-            # connection object
-            connection = StatsDatabase.engine.connect()
             print("Connection Successful")
         except SQLAlchemyError as e:
             print(f"Error: {e}")
 
+    def insert_into_database(self, df):
+        """
+        This method takes in a DataFrame and inserts it into a database
+        :param self:
+        :param df: DataFrame to insert
+        :return: None
+        """
+        try:
+            df.to_sql('game_results', con=StatsDatabase.engine, if_exists='append', index=False)
 
+        except SQLAlchemyError as e:
+            print(f"Error: {e}")
 

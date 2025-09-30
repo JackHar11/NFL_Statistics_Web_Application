@@ -21,6 +21,7 @@ class Scraper:
         the values that are scraped from the website.
         """
         self.table_dictionary_games = {}
+        self.database_object = StatsDatabase()
 
     def initiate_parsing(self):
         """
@@ -81,6 +82,12 @@ class Scraper:
             key_two = int(list(key)[1])
             df.loc[key_one, key_two] = value
 
+        # Replace empty strings with NaN
+        df.replace('', np.nan, inplace=True)
+        df = df.dropna(subset=[1])
+
+
+
         pd.set_option('display.max_columns', None)
         # create a new dataframe to take the database format
         df_format = pd.DataFrame()
@@ -138,7 +145,7 @@ class Scraper:
             # get whether it is AM or PM
             morning_afternoon = date_time.split()[3]
             # if PM, add 12 hours to make it into military time. All times will end in :00 for seconds
-            if morning_afternoon == "PM":
+            if morning_afternoon == "PM" and int(hour_clean) != 12:
                 new_time = int(hour_clean) + 12
                 time_of_day = str(new_time) + ":" + minute_clean + ":00"
             else:
@@ -146,6 +153,11 @@ class Scraper:
             # insert military time into the dataframe
             df_format.at[index, "Military Time"] = time_of_day
 
+
+        # Replace empty strings with NaN
+        df_format.replace('', np.nan, inplace=True)
+        # Pass the formatted dataframe to be inserted
+        self.database_object.insert_into_database(df_format)
         # clear dictionary
         self.table_dictionary_games.clear()
 
