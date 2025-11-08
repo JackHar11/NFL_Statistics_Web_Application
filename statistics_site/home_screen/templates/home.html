@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<label for="choices">Choose an option:</label>
+  <select id="choices" name="choices">
+    <option value="option1">Option 1</option>
+    <option value="option2">Option 2</option>
+    <option value="option3">Option 3</option>
+  </select>
+<form>
+<label>Starting Year: </label>
+<input type="text" name="Starting Year" id="year_start" value="2000" style="width: 50px; height: 20px;">
+<label>Ending Year:</label>
+<input type="text" name="Ending Year" id="year_end" value="2001" style="width: 50px; height: 20px;">
+</form>
+<button class="button">Run Calculations!</button>
+{% endblock %}
