@@ -1,17 +1,24 @@
 {% extends "base.html" %}
 
 {% block content %}
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="button" type="Submit" name="calculations_button">Run Calculations!</button>
+</form>
+{% endblock %}
+
+<!--
 <label for="choices">Choose an option:</label>
-  <select id="choices" name="choices">
+  <select id="team_choice" name="team_choice">
     <option value="option1">Option 1</option>
     <option value="option2">Option 2</option>
     <option value="option3">Option 3</option>
   </select>
 <form>
-<label>Starting Year: </label>
-<input type="text" name="Starting Year" id="year_start" value="2000" style="width: 50px; height: 20px;">
-<label>Ending Year:</label>
-<input type="text" name="Ending Year" id="year_end" value="2001" style="width: 50px; height: 20px;">
+  <label>Starting Year: </label>
+  <input type="text" name="Starting Year" id="starting_year" value="2000" style="width: 50px; height: 20px;">
+  <label>Ending Year:</label>
+  <input type="text" name="Ending Year" id="ending_year" value="2001" style="width: 50px; height: 20px;">
 </form>
-<button class="button">Run Calculations!</button>
-{% endblock %}
+-->
