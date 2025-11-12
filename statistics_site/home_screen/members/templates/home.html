@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<form method="POST">
+  <link rel="stylesheet" href="{% static 'home_page.css' %}">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="button" type="Submit" name="calculations_button">Run Calculations!</button>
+</form>
+<link rel="stylesheet" href="{% static 'home_page.css' %}">
+{% if html_table is not None %}
+  <h3>Result: {{ html_table | safe }}</h3>
+{% endif %}
+{% endblock %}
+
