@@ -2,15 +2,17 @@
 {% load static %}
 
 {% block content %}
-<form method="POST">
-  <link rel="stylesheet" href="{% static 'home_page.css' %}">
+<form method="POST" class="form">
   {% csrf_token %}
-  {{ form.as_p }}
+  {{ form.starting_year.label }} {{ form.starting_year }} {{ form.starting_year.help_text }} <br> <br>
+  {{ form.ending_year.label }}  {{ form.ending_year }} {{ form.ending_year.help_text }} <br> <br>
+  <label for="{{ form.team_choice.id_for_team_choice }}">Select a Team!:</label> <br>
+  {{ form.team_choice }} <br> <br>
   <button class="button" type="Submit" name="calculations_button">Run Calculations!</button>
 </form>
-<link rel="stylesheet" href="{% static 'home_page.css' %}">
 {% if html_table is not None %}
   <h3>Result: {{ html_table | safe }}</h3>
+  <h3>Result: {{ statistics }}</h3>
 {% endif %}
 {% endblock %}
 

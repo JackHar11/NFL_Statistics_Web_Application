@@ -1,8 +1,6 @@
-form {
-    text-align: left;
-}
 
-/* Optional: limit width for better readability */
-form {
-    max-width: 400px;
+/* Make form fields align to the left */
+form_fields {
+    text-align: left; /* Aligns text inside form */
+    margin-left: 0;   /* Push form to left edge */
 }
