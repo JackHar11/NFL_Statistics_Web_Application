@@ -45,7 +45,17 @@ def dataframe_styling(df: pd.DataFrame()):
     :param df: DataFrame
     :return: HTML
     """
-    styled_df = df.style.set_table_styles([{"selector": "th", "props": [("background-color", "#4CAF50"), ("color", "white"), ("padding", "8px")]}])
+    # adjusting DataFrame so floats are printed with two numbers after decimal point
+    # reordering columns
+    df = df.reindex(columns=["Date", "Military Time", "Home Team", "Away Team", "Home Score", "Away Score",
+                             "Home Line", "Over Under", "Surface", "Weather", "Temperature", "Precipitation Type",
+                             "Precipitation %", "Wind Speed"])
+    # adjusting and applying CSS to DataFrame
+    styled_df = df.style.format({'Home Line': "{:.2f}", "Over Under": "{:.2f}", "Temperature": "{:.2f}", "Wind Speed": "{:.2f}"}, na_rep='')\
+        .set_table_styles([{"selector": "thead th", "props": [("background-color", "#4CAF50"),
+                                                                              ("color", "white"), ("padding", "8px"),
+                                                                              ("font-weight", "bold"),
+                                                                              ("text_alight", "center")]}, {"selector": "th, td", "props": [("border", "1px black solid !important")]}])
     return styled_df.to_html()
 
 def dataframe_statistics(df: pd.DataFrame):
