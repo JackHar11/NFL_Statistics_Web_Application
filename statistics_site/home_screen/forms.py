@@ -23,14 +23,19 @@ class ModelRequest(forms.Form):
                                             widget=forms.SelectMultiple(attrs={'size': 7, 'style': 'width:3%;', 'id': 'id_for_team_choice'}))
 
     def clean(self):
+        """
+        :return: error-checked data
+        """
         cleaned_data = super().clean()
         starting_year = cleaned_data.get('starting_year')
         ending_year = cleaned_data.get('ending_year')
 
+        # Verifying that ending year is greater than starting year
         if starting_year is not None and ending_year is not None:
             if ending_year <= starting_year:
                 raise forms.ValidationError(
-                    "Ending year must be greater than starting year."
+                    "Ending year must be greater than starting year!"
                 )
-
         return cleaned_data
+
+

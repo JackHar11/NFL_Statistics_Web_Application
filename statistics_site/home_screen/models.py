@@ -1,6 +1,6 @@
 from django.db import models, connection
 
-# Create your models here.
+# Testing Model Usage
 class Item(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField()

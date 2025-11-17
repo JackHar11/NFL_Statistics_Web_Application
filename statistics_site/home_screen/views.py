@@ -32,6 +32,8 @@ def home(request):
             # calculate statistics based on data
             statistics = dataframe_statistics(df)
             return render(request, 'home.html', {'html_table': html_table, 'form': form, 'statistics': statistics})
+        else:
+            return render(request, 'home.html', {'form': form})
     # Get request
     else:
         form = ModelRequest()
