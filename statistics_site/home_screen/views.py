@@ -30,7 +30,7 @@ def home(request):
             # convert DataFrame to html
             html_table = dataframe_styling(df)
             # calculate statistics based on data
-            statistics = dataframe_statistics(df)
+            statistics = dataframe_statistics(df, team_choice)
             return render(request, 'home.html', {'html_table': html_table, 'form': form, 'statistics': statistics})
         else:
             return render(request, 'home.html', {'form': form})
@@ -45,11 +45,14 @@ def dataframe_styling(df: pd.DataFrame()):
     :param df: DataFrame
     :return: HTML
     """
+    # spread adjusted score (i.e. +3 adds three points to the home team's score)
+    df['Spread Adjusted Home Score'] = df['Home Score'] + df["Home Line"]
     # adjusting DataFrame so floats are printed with two numbers after decimal point
     # reordering columns
     df = df.reindex(columns=["Date", "Military Time", "Home Team", "Away Team", "Home Score", "Away Score",
                              "Home Line", "Over Under", "Surface", "Weather", "Temperature", "Precipitation Type",
-                             "Precipitation %", "Wind Speed"])
+                             "Precipitation %", "Wind Speed", "Spread Adjusted Home Score"])
+
     # adjusting and applying CSS to DataFrame
     styled_df = df.style.format({'Home Line': "{:.2f}", "Over Under": "{:.2f}", "Temperature": "{:.2f}", "Wind Speed": "{:.2f}"}, na_rep='')\
         .set_table_styles([{"selector": "thead th", "props": [("background-color", "#4CAF50"),
@@ -58,6 +61,14 @@ def dataframe_styling(df: pd.DataFrame()):
                                                                               ("text_alight", "center")]}, {"selector": "th, td", "props": [("border", "1px black solid !important")]}])
     return styled_df.to_html()
 
-def dataframe_statistics(df: pd.DataFrame):
-    average_over_under = df['Over Under'].mean()
-    return average_over_under
+def dataframe_statistics(df: pd.DataFrame, team_choice: str):
+    """
+    :param df: DataFrame
+    :param team_choice: Team Selection
+    :return: Dictionary of Statistics
+    """
+    # getting average. Rounding to two decimal places
+    average_over_under = round((df['Over Under'].mean()), 2)
+    statistics_dictionary = {'Average Over Under:': average_over_under}
+    return statistics_dictionary
+

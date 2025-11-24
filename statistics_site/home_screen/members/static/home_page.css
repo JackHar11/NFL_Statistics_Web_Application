@@ -5,7 +5,7 @@ form_fields {
     margin-left: 0;   /* Push form to left edge */
 }
 
-ul {
+.navbar-nav {
   list-style-type: none;
   margin: 0;
   padding: 0;
@@ -13,11 +13,11 @@ ul {
   background-color: #333333;
 }
 
-ul li {
+.navbar-nav .nav-item {
   float: left;
 }
 
-ul li a {
+.navbar-nav .nav-item .nav-link {
   display: block;
   color: white;
   text-align: center;
@@ -25,6 +25,6 @@ ul li a {
   text-decoration: none;
 }
 
-ul li a:hover {
+.navbar-nav .nav-item .nav-link:hover {
   background-color: #111111;
 }
