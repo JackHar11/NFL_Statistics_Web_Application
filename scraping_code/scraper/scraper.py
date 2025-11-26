@@ -11,6 +11,8 @@ import time
 import pandas as pd
 import numpy as np
 
+# Note: Home Team and Away Team, along with Home Score and Away Score, need to be switched.
+# This was done manually in the database for a hot fix (11/25/2025)
 class Scraper:
     """
     This class holds methods that will scrape a website
