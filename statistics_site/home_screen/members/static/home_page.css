@@ -1,30 +1,28 @@
-
-/* Make form fields align to the left */
-form_fields {
-    text-align: left; /* Aligns text inside form */
-    margin-left: 0;   /* Push form to left edge */
+.table-container {
+    height: 100%; /* vertical scroll limit */
+    overflow-x: scroll; /* horizontal scroll */
+    overflow-y: scroll; /* vertical scroll */
+    white-space: nowrap; /* prevent text wrapping */
+    width: 100%;
 }
 
-.navbar-nav {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background-color: #333333;
+thead th {
+    position: sticky;
+    top: 0; /* Stick to top of viewport */
+    background-color: #f8f8f8; /* Background to cover content behind */
+    z-index: 2; /* Ensure it stays above table cells */
+    padding-right: 50px;
+    text-align: left;
 }
 
-.navbar-nav .nav-item {
-  float: left;
+.styled-table th {
+    padding: 8px 16px; /* vertical and horizontal padding */
+    text-align: left;
 }
 
-.navbar-nav .nav-item .nav-link {
-  display: block;
-  color: white;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
+/* Optional: add spacing between columns */
+.styled-table {
+    border-collapse: separate; /* allow spacing */
+    border-spacing: 10px; /* space between cells */
 }
 
-.navbar-nav .nav-item .nav-link:hover {
-  background-color: #111111;
-}

@@ -2,23 +2,31 @@
 {% load static %}
 
 {% block content %}
-<form method="POST" class="form">
-  {% csrf_token %}
-  {{ form.starting_year.label }} {{ form.starting_year }} {{ form.starting_year.help_text }} <br> <br>
-  {{ form.ending_year.label }}  {{ form.ending_year }} {{ form.ending_year.help_text }} <br> <br>
-  <label>Select a Team!:</label> <br>
-  {{ form.team_choice }} <br> <br>
-  <button class="button" type="Submit" name="calculations_button">Run Calculations!</button> <br>
-  <div style="color:red"> {{ form.non_field_errors }} </div>
-</form>
-{% if html_table is not None %}
-  <h3>Results: {{ html_table | safe }}</h3>
-  <h3>Statistics on Results:</h3>
-  <ul>
-    {% for key, value in statistics.items %}
-        <li>{{ key }}: {{ value }}</li>
-    {% endfor %}
-  </ul>
-{% endif %}
+<div class="container">
+    <form hx-get="{% url 'table_insert' %}" hx-target="#table-insert" hx-swap="outerHTML" class="form_fields">
+        <div class="row">
+            {% csrf_token %}
+            <div class="col-sm border border-dark">
+                {{ form.starting_year.label }} <br />
+                <span style="font-size: smaller;">{{ form.starting_year.help_text }} <br /> </span>
+                {{ form.starting_year }} <br /> <br />
+                {{ form.ending_year.label }} <br />
+                <span style="font-size: smaller;">{{ form.ending_year.help_text }} <br /> </span>
+                {{ form.ending_year }}
+            </div>
+            <div class="col-sm border d-flex flex-column justify-content-center align-items-center border-dark">
+                <label>Select a Team!:</label> <br>
+                {{ form.team_choice }} <br> <br>
+            </div>
+            <div class="col-sm border d-flex justify-content-center align-items-center border-dark">
+                <button class="button" type="Submit" name="calculations_button">Run Calculations!</button> <br> <br>
+                <div style="color: red"> {{ form.non_field_errors }} <br> </div>
+            </div>
+        </div>
+        <div class="row">
+            {% include "table_insert.html" %}
+        </div>
+    </form>
+</div>
 {% endblock %}
 
