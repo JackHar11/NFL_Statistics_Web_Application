@@ -40,7 +40,10 @@ def table_insert(request):
             team_stats = nfl.load_team_stats(validYears).to_pandas()
             data = team_stats.to_dict(orient='records')  # [{'Name': 'Alice', 'Age': 25}, ...]
             columns = team_stats.columns.tolist()
-            return render(request, 'table_insert.html', {'data': data, 'columns': columns})
+
+            table = create_dynamic_table(data)
+
+            return render(request, 'table_insert.html', {'data': table, 'columns': columns})
             # return render(request, 'home.html', {'html_table': team_stats.to_html(classes=['table', 'table-bordered', 'table-striped', 'table-hover'], index=False), 'form': form})
     else:
         return render(request, 'partial.html', {})

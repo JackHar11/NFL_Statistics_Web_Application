@@ -1,22 +1,4 @@
 
 <div id="table-insert" class="table-container col-sm border border-dark">
-    <table class="styled-table">
-        <thead>
-            <tr>
-                {% for col in columns %}
-                <th>{{ col }}</th>
-                {% endfor %}
-            </tr>
-        </thead>
-        <tbody>
-            {% for row in data %}
-            <tr>
-                {% for key, value in row.items %}
-                <td>{{ value }}</td>
-                {% endfor %}
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    {{ html_table | safe }}
+    {% render_table table %}
 </div>
